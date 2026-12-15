@@ -1,0 +1,26 @@
+function hello() {
+  Logger.log('Hello GAS');
+  Logger.log('第一次使用 Google Apps Script');
+}
+
+function variableTest() {
+  const group = 'A組';
+  let count = 10;
+  Logger.log(`${group} 原本人數：${count}`);
+  count = 15;
+  Logger.log(`${group} 修改後人數：${count}`);
+}
+
+function drawWinner() {
+  const names = ['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10'];
+  const index = Math.floor(Math.random() * names.length);
+  const winner = names[index];
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('抽籤結果');
+  if (!sheet) return Logger.log('找不到抽籤結果工作表');
+  const time = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy/MM/dd HH:mm:ss');
+  sheet.getRange('B2').setValue(winner);
+  sheet.getRange('B3').setValue(time).setNumberFormat('yyyy/MM/dd HH:mm:ss');
+  sheet.appendRow([time, winner]);
+  Logger.log(`本次抽中的小組成員為：${winner}`);
+  Logger.log(`抽籤時間：${time}`);
+}
