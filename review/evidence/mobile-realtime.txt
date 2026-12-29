@@ -1,0 +1,3 @@
+PASS mobile realtime | 午夜磚牆 / touch start, move, pause, resume, restart, blur pause
+PASS mobile realtime | 夜行貪食蛇 / touch start, move, pause, resume, restart, blur pause
+PASS mobile realtime | 午夜賽車 / touch start, move, pause, resume, restart, blur pause
