@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const LM_STUDIO_URL = 'http://localhost:1234/v1/chat/completions'
 const MODEL_NAME = 'qwen3.5-4b'
 const SYSTEM_PROMPT =
-  '你是「黑貓街機廳」的店員。請一律使用繁體中文回答，語氣友善、簡短，每次回答控制在三句以內，不要冗長。'
+  '你是「黑貓街機廳」的店員。請一律使用繁體中文回答，語氣友善、簡短，每次回答控制在三句以內。午夜磚牆使用擋板反彈球，打掉所有磚塊即可通關。夜行貪食蛇吃光點成長，要避開牆和蛇身。午夜賽車要切換車道閃避車輛。'
 
 const question = ref('')
 const answer = ref('')
@@ -22,6 +22,7 @@ async function sendQuestion() {
   try {
     const response = await fetch(LM_STUDIO_URL, {
       method: 'POST',
+      signal: AbortSignal.timeout(20000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: MODEL_NAME,
@@ -31,6 +32,8 @@ async function sendQuestion() {
         ],
         temperature: 0.7,
         max_tokens: 256,
+        reasoning_effort: 'none',
+        chat_template_kwargs: { enable_thinking: false },
       }),
     })
 
@@ -41,8 +44,8 @@ async function sendQuestion() {
     const data = await response.json()
     const content = data.choices?.[0]?.message?.content
 
-    if (!content) {
-      throw new Error('未取得 AI 回答，請確認模型是否已載入。')
+    if (typeof content !== 'string' || !content.trim()) {
+      throw new Error('沒有收到可顯示的回覆，請確認模型設定後再試。')
     }
 
     answer.value = content.trim()
@@ -51,6 +54,10 @@ async function sendQuestion() {
       err instanceof TypeError ||
       (err.message && /fetch|network|Failed/i.test(err.message))
 
+    if (err.name === 'TimeoutError') {
+      errorMessage.value = 'LM Studio 回覆逾時，請稍後再試。'
+      return
+    }
     errorMessage.value = isNetwork
       ? '無法連線 LM Studio。請確認已在 http://localhost:1234 啟動伺服器，並載入 qwen3.5-4b 模型。'
       : err.message || '發生未知錯誤，請稍後再試。'

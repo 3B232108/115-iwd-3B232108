@@ -1,30 +1,45 @@
 <script setup>
 import { ref } from 'vue'
 
-defineProps({
-  gameOptions: {
-    type: Array,
-    default: () => [],
-  },
-})
+defineProps({ gameOptions: { type: Array, default: () => [] } })
 
+const key = 'blackcat:v3:notes'
 const nickname = ref('')
-const email = ref('')
 const favoriteGame = ref('')
 const message = ref('')
-const submitted = ref(false)
-const formError = ref('')
+const confirmed = ref(false)
+const error = ref('')
+
+function readNotes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]')
+    return Array.isArray(saved) ? saved.filter(note => typeof note?.name === 'string' && typeof note?.text === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+const notes = ref(readNotes())
 
 function handleSubmit() {
-  formError.value = ''
-  submitted.value = false
-
-  if (!nickname.value.trim() || !message.value.trim()) {
-    formError.value = '請填寫暱稱與留言內容（必填）。'
+  error.value = ''
+  confirmed.value = false
+  const name = nickname.value.trim()
+  const text = message.value.trim()
+  if (!name || !text) {
+    error.value = '請填寫暱稱與留言內容。'
     return
   }
-
-  submitted.value = true
+  const updated = [{ name, text, game: favoriteGame.value }, ...readNotes()].slice(0, 20)
+  try {
+    localStorage.setItem(key, JSON.stringify(updated))
+  } catch {
+    error.value = '瀏覽器無法儲存留言，請確認儲存空間或隱私設定。'
+    return
+  }
+  notes.value = updated
+  message.value = ''
+  confirmed.value = true
 }
 </script>
 
@@ -32,60 +47,32 @@ function handleSubmit() {
   <form class="arcade-form" @submit.prevent="handleSubmit" novalidate>
     <div class="form-grid">
       <div class="form-field">
-        <label for="player-nickname">暱稱 <span class="required-mark">*</span></label>
-        <input
-          id="player-nickname"
-          v-model="nickname"
-          type="text"
-          name="nickname"
-          autocomplete="nickname"
-          placeholder="你的暱稱"
-          required
-        />
+        <label for="player-nickname">暱稱 <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="player-nickname" v-model="nickname" autocomplete="nickname" maxlength="30" required>
       </div>
-
       <div class="form-field">
-        <label for="player-email">Email</label>
-        <input
-          id="player-email"
-          v-model="email"
-          type="email"
-          name="email"
-          autocomplete="email"
-          placeholder="example@email.com"
-        />
-      </div>
-
-      <div class="form-field form-field-full">
-        <label for="player-game">想玩的遊戲</label>
-        <select id="player-game" v-model="favoriteGame" name="favoriteGame">
+        <label for="player-game">遊戲</label>
+        <select id="player-game" v-model="favoriteGame">
           <option value="">請選擇</option>
-          <option v-for="game in gameOptions" :key="game" :value="game">
-            {{ game }}
-          </option>
+          <option v-for="game in gameOptions" :key="game" :value="game">{{ game }}</option>
         </select>
       </div>
-
-      <div class="form-field form-field-full">
-        <label for="player-message">留言內容 <span class="required-mark">*</span></label>
-        <textarea
-          id="player-message"
-          v-model="message"
-          name="message"
-          rows="4"
-          placeholder="想對黑貓街機廳說的話…"
-          required
-        ></textarea>
+      <div class="form-field">
+        <label for="player-message">留言內容 <span class="required-mark" aria-hidden="true">*</span></label>
+        <textarea id="player-message" v-model="message" rows="3" maxlength="400" required></textarea>
       </div>
     </div>
-
-    <p v-if="formError" class="form-feedback form-feedback-error" role="alert">
-      {{ formError }}
-    </p>
-    <p v-if="submitted" class="form-feedback form-feedback-success" role="status">
-      留言已送出
-    </p>
-
-    <button type="submit" class="arcade-button">送出留言</button>
+    <p v-if="error" class="form-feedback form-feedback-error" role="alert">{{ error }}</p>
+    <p v-if="confirmed" class="form-feedback form-feedback-success" role="status">留言已儲存在這個瀏覽器。</p>
+    <button type="submit" class="arcade-button">儲存留言</button>
   </form>
+  <details v-if="notes.length" class="notes-details">
+    <summary>本機留言（{{ notes.length }}）</summary>
+    <ul class="saved-notes">
+      <li v-for="(note, index) in notes" :key="index">
+        <strong>{{ note.name }}</strong><span v-if="note.game"> · {{ note.game }}</span>
+        <p>{{ note.text }}</p>
+      </li>
+    </ul>
+  </details>
 </template>
