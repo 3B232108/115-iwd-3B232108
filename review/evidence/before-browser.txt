@@ -1,0 +1,18 @@
+{"size":"desktop","path":"","status":200,"title":"Black Cat Arcade V2","main":["黑貓街機廳BLACK CAT ARCADE"],"overflow":0,"canvas":0}
+{"size":"desktop","path":"games/breakout","title":"Black Cat Arcade V2","main":["午夜磚牆"],"overflow":0,"canvas":1}
+{"size":"desktop","path":"games/snake","title":"Black Cat Arcade V2","main":["夜行貪食蛇"],"overflow":0,"canvas":1}
+{"size":"desktop","path":"games/racing","title":"Black Cat Arcade V2","main":["午夜賽車"],"overflow":0,"canvas":1}
+{"size":"desktop","path":"invalid-route","title":"Black Cat Arcade V2","main":[],"overflow":0,"canvas":0}
+{"size":"desktop","name":"特色","url":"https://3b232108.github.io/115-iwd-3B232108/#/features","heading":[]}
+{"size":"desktop","name":"遊戲","url":"https://3b232108.github.io/115-iwd-3B232108/#/games","heading":[]}
+{"size":"desktop","name":"留言","url":"https://3b232108.github.io/115-iwd-3B232108/#/message","heading":[]}
+{"size":"desktop","name":"店員 AI","url":"https://3b232108.github.io/115-iwd-3B232108/#/ai","heading":[]}
+{"size":"desktop","name":"進入遊戲櫃","url":"https://3b232108.github.io/115-iwd-3B232108/#/games","heading":[]}
+{"size":"desktop","errors":["Failed to load resource: the server responded with a status of 404 ()"]}
+{"size":"mobile","path":"","status":200,"title":"Black Cat Arcade V2","main":["黑貓街機廳BLACK CAT ARCADE"],"overflow":0,"canvas":0}
+{"size":"mobile","path":"games/breakout","title":"Black Cat Arcade V2","main":["午夜磚牆"],"overflow":0,"canvas":1}
+{"size":"mobile","path":"games/snake","title":"Black Cat Arcade V2","main":["夜行貪食蛇"],"overflow":0,"canvas":1}
+{"size":"mobile","path":"games/racing","title":"Black Cat Arcade V2","main":["午夜賽車"],"overflow":0,"canvas":1}
+{"size":"mobile","path":"invalid-route","title":"Black Cat Arcade V2","main":[],"overflow":0,"canvas":0}
+{"size":"mobile","name":"進入遊戲櫃","url":"https://3b232108.github.io/115-iwd-3B232108/#/games","heading":[]}
+{"size":"mobile","errors":[]}

@@ -1,18 +1,42 @@
-# Black Cat Arcade RE3
+# Black Cat Arcade V3｜黑貓街機廳
 
-Vue 3 + Vite 小遊戲網站。
+以 W9 的 Vue 3、Vue Router 與 Vite 專案為基礎的 W17 本機預覽。三款遊戲可用桌機鍵盤及手機觸控遊玩，最高分與玩家留言儲存在目前瀏覽器。
 
-## 執行
+## 本機啟動
 
-```bash
-npm install
+在 `BlackCatArcade_V3` 專案根目錄執行。建議使用 Node.js 22.12+ 或 24。
+
+```powershell
+npm ci
 npm run dev
 ```
 
-## W8 重點
+開啟 [開發預覽](http://127.0.0.1:5173/115-iwd-3B232108/#/)。
 
-- FeatureCard.vue
-- GameCard.vue
-- props
-- v-for
-- 模擬資料陣列
+要預覽和正式環境相同的打包檔，在專案根目錄執行：
+
+```powershell
+npm run build
+npm run preview
+```
+
+開啟 [建置預覽](http://127.0.0.1:4173/115-iwd-3B232108/#/)。用 Edge 或 Chrome 開啟裝置工具列，即可切換手機寬度並測試觸控。最高分與留言各自按網址來源儲存，5173 與 4173 各有紀錄。
+
+## 操作
+
+| 遊戲 | 鍵盤 | 觸控 |
+| --- | --- | --- |
+| 午夜磚牆 | ← → 或 A / D | 拖曳畫面或按住左右鍵 |
+| 夜行貪食蛇 | 方向鍵或 W / A / S / D | 滑動轉向或使用四向鍵 |
+| 午夜賽車 | ← → 或 A / D | 點畫面左半／右半或使用左右鍵 |
+
+Enter 開始或繼續，P／Esc 暫停或繼續。畫面下方也有開始、暫停、繼續及重新開始按鈕。
+
+服務台提供本機留言及黑貓店員 AI。AI 使用 LM Studio 的 `http://localhost:1234/v1/chat/completions`，模型為 `qwen3.5-4b`。從「服務台」送出問題即可測試。
+
+## W17 交付
+
+- [網站健檢報告](review/01-網站健檢報告.md)
+- [修改前後對照](review/02-修改前後對照.md)
+- [測試紀錄](review/03-測試紀錄.md)
+- [供學習單使用的修改紀錄](review/04-學習單修改紀錄.md)

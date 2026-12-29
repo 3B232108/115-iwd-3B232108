@@ -1,0 +1,17 @@
+
+> black-cat-arcade-v3@3.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       0.95 kB │ gzip:  0.55 kB
+dist/assets/breakout-OBv1M6sS.webp   25.74 kB
+dist/assets/snake-BTMNxFEN.webp      39.16 kB
+dist/assets/racing-DNHEUDxH.webp     60.00 kB
+dist/assets/hero-BAa5YFlj.webp      148.56 kB
+dist/assets/index-bBonMyij.css       12.00 kB │ gzip:  3.73 kB
+dist/assets/index-CWKCiESs.js       118.15 kB │ gzip: 46.65 kB
+✓ built in 513ms

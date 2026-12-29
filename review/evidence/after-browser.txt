@@ -1,0 +1,14 @@
+PASS desktop | 首頁、圖片、導覽錨點、無水平溢出
+PASS desktop | 午夜磚牆，入口、重載、遊玩得分、鍵盤、暫停續玩、重開、最高分持久化、返回與歷史記錄
+PASS desktop | 夜行貪食蛇，入口、重載、遊玩得分、鍵盤、暫停續玩、重開、最高分持久化、返回與歷史記錄
+PASS desktop | 午夜賽車，入口、重載、遊玩得分、鍵盤、暫停續玩、重開、最高分持久化、返回與歷史記錄
+PASS desktop | 最高分獨立保存、留言必填與重載後可讀、服務台無溢出
+PASS desktop | 六條舊網址、未知路由返回、console / pageerror / HTTP ≥400 均為 0
+PASS desktop | LM Studio HTTP 模擬回覆、請求內容及故障提示
+PASS mobile | 首頁、圖片、導覽錨點、無水平溢出
+PASS mobile | 午夜磚牆，入口、重載、遊玩得分、觸控、暫停續玩、重開、最高分持久化、返回與歷史記錄
+PASS mobile | 夜行貪食蛇，入口、重載、遊玩得分、觸控、暫停續玩、重開、最高分持久化、返回與歷史記錄
+PASS mobile | 午夜賽車，入口、重載、遊玩得分、觸控、暫停續玩、重開、最高分持久化、返回與歷史記錄
+PASS mobile | 最高分獨立保存、留言必填與重載後可讀、服務台無溢出
+PASS mobile | 六條舊網址、未知路由返回、console / pageerror / HTTP ≥400 均為 0
+PASS 320px | 首頁、三個遊戲、最高分與服務台無水平溢出
